@@ -1,0 +1,17 @@
+FROM golang:1.27
+
+WORKDIR /usr/src/app
+EXPOSE 8080
+
+COPY code/example-backend .
+RUN go build
+
+RUN go test ./
+
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://localhost:8080
+
+RUN useradd -m backend
+USER backend
+
+CMD ["./server"]
