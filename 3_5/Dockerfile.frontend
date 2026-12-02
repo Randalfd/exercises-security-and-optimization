@@ -1,7 +1,12 @@
 FROM ubuntu
 
-EXPOSE 5001
 WORKDIR /usr/src/app
+# use here COPY 1_12 .
+COPY code/example-frontend .
+
+EXPOSE 5001
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 RUN apt-get update
 RUN apt-get install -y curl ca-certificates
@@ -11,17 +16,13 @@ RUN bash nodesource_setup.sh
 
 RUN apt-get install -y nodejs
 
-COPY code/example-frontend .
 RUN npm install
-
 
 RUN npm run build
 RUN npm install -g serve 
 
-
-ENV REACT_APP_BACKEND_URL="http://example.com npm run build"
-
 RUN useradd -m frontend
-USER frontend 
+USER frontend
 
 CMD ["serve", "-s", "-l", "5001", "build"]
+
