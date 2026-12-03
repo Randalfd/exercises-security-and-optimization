@@ -1,8 +1,0 @@
-FROM docker:29.10.1-cli-alpine3.24
-WORKDIR /usr/local/app
-
-COPY builder.sh /builder.sh
-RUN chmod +x /builder.sh
-
-ENTRYPOINT ["./builder.sh"]
-

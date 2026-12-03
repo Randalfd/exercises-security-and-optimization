@@ -1,0 +1,25 @@
+FROM ubuntu
+
+WORKDIR /usr/src/app
+# use here COPY 1_12 .
+COPY code/example-frontend .
+
+EXPOSE 5001
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN apt-get update && \
+    apt-get install -y curl ca-certificates && \
+    curl -fsSL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh && \
+    bash nodesource_setup.sh && \
+    apt-get install -y nodejs && \
+    npm install && \
+    npm run build && \
+    npm install -g serve && \
+    useradd -m frontend && \
+    rm -rf src README.md node_modules *.sh *.json
+    
+USER frontend
+
+CMD ["serve", "-s", "-l", "5001", "build"]
+
