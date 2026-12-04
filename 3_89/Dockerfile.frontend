@@ -1,0 +1,18 @@
+FROM node:16-alpine AS build-stage
+
+WORKDIR /usr/src/app
+COPY code/example-frontend .
+
+
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+RUN npm install && \
+    npm run build
+
+FROM nginx:1.19-alpine
+EXPOSE 5001
+
+COPY --from=build-stage /usr/src/app/build /usr/share/nginx/html
+COPY 3_89/conf/nginx/nginx.conf /etc/nginx/conf.d/default.conf
+
+CMD ["nginx", "-g", "daemon off;"]

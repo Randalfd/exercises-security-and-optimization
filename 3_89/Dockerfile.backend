@@ -1,0 +1,19 @@
+FROM golang:1.27-alpine3.24 AS build-backend
+
+WORKDIR /usr/src/app
+COPY code/example-backend .
+
+
+RUN CGO_ENABLED=0 go build -o main . && \
+    go test ./ 
+
+FROM scratch
+
+COPY --from=build-backend /usr/src/app/main /main
+
+ENV PORT=8080
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+
+ENTRYPOINT ["/main"]
